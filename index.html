@@ -269,6 +269,18 @@
             }
         }
 
+        .print-category {
+            margin-top: 25px;
+            text-align: left;
+        }
+
+        .print-category h3 {
+            color: #555;
+            font-size: 1.1rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 4px;
+        }
+
         /* Pestaña de Ajustes */
         .settings-section {
             max-width: 600px;
@@ -349,6 +361,38 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
 
+        .custom-group-label {
+            display: block;
+            font-weight: 600;
+            color: #555;
+            margin: 15px 0 6px;
+        }
+
+        .freq-row {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr 110px;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .freq-name {
+            font-weight: 600;
+            color: #555;
+        }
+
+        .freq-row input[type="range"] {
+            width: 100%;
+            accent-color: #667eea;
+        }
+
+        .freq-value {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #667eea;
+            text-align: right;
+        }
+
         .message {
             padding: 10px 15px;
             border-radius: 5px;
@@ -417,6 +461,15 @@
                 height: 60px;
                 font-size: 0.9rem;
             }
+
+            .freq-row {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+
+            .freq-value {
+                text-align: left;
+            }
         }
     </style>
 </head>
@@ -470,7 +523,7 @@
             <div class="print-section">
                 <h2 style="margin-bottom: 20px; color: #555;" data-text="print-title">📋 Silaba Hiztegia</h2>
                 <button class="print-button" onclick="window.print()">🖨️ <span data-text="print-button">Silabak Inprimatu</span></button>
-                <div class="syllables-grid" id="printGrid">
+                <div id="printGrid">
                     <!-- Las sílabas para imprimir aparecerán aquí -->
                 </div>
             </div>
@@ -495,11 +548,24 @@
                     </div>
                     
                     <div class="custom-syllables" id="customSyllables" style="display: none;">
-                        <textarea id="customSyllableText" data-placeholder="custom-placeholder"></textarea>
+                        <label class="custom-group-label" for="customSyllableText0"><span data-text="group-label">Multzoa</span> 1</label>
+                        <textarea id="customSyllableText0" data-placeholder="custom-placeholder"></textarea>
+                        <label class="custom-group-label" for="customSyllableText1"><span data-text="group-label">Multzoa</span> 2</label>
+                        <textarea id="customSyllableText1" data-placeholder="custom-placeholder"></textarea>
+                        <label class="custom-group-label" for="customSyllableText2"><span data-text="group-label">Multzoa</span> 3</label>
+                        <textarea id="customSyllableText2" data-placeholder="custom-placeholder"></textarea>
+                        <label class="custom-group-label" for="customSyllableText3"><span data-text="group-label">Multzoa</span> 4</label>
+                        <textarea id="customSyllableText3" data-placeholder="custom-placeholder"></textarea>
                         <p class="help-text" data-text="custom-help">💡 Banandu silaba bakoitza koma batekin. Nahi adina silaba erabil ditzakezu.</p>
                         <button class="save-button" onclick="saveCustomSyllables()">💾 <span data-text="save-syllables">Silabak Gorde</span></button>
                         <div id="saveMessage"></div>
                     </div>
+                </div>
+
+                <div class="setting-group">
+                    <h3 data-text="frequency-title">🎚️ Silaben maiztasuna</h3>
+                    <p class="help-text" style="margin: 0 0 10px;" data-text="frequency-help">Aukeratu multzo bakoitzeko silabak zenbat aldiz agertuko diren.</p>
+                    <div id="categorySliders"></div>
                 </div>
             </div>
         </div>
@@ -524,12 +590,20 @@
                 'dictionary-title': '🎯 Silaba Hiztegia',
                 'default-dict': 'Lehenetsitako hiztegia erabili',
                 'custom-dict': 'Norbere hiztegia erabili',
-                'custom-placeholder': 'Sartu silabak komaz bananduta. Adibidez:\nma, me, mi, mo, mu, pa, pe, pi, po, pu, la, le, li, lo, lu, sa, se, si, so, su, ta, te, ti, to, tu, ka, ke, ki, ko, ku, ga, ge, gi, go, gu, ra, re, ri, ro, ru, na, ne, ni, no, nu, da, de, di, do, du, ba, be, bi, bo, bu, eta, zer, nola, non, noiz, ama, ata, ume, etxe, hau, han, hori, bila, gure, haien',
-                'custom-help': '💡 Banandu silaba bakoitza koma batekin. Nahi adina silaba erabil ditzakezu.',
+                'custom-placeholder': 'Sartu silabak komaz bananduta. Adibidez: ma, me, mi, mo, mu',
+                'custom-help': '💡 Banandu silaba bakoitza koma batekin eta sailkatu lau multzotan. Multzo bakoitzaren maiztasuna Ezarpenetan aukeratzen da.',
                 'save-syllables': 'Silabak Gorde',
                 'save-success': 'Bikain! {{count}} silaba gorde dira.',
                 'save-error-empty': 'Mesedez, sartu silaba batzuk.',
                 'save-error-invalid': 'Ez da baliozko silabarik aurkitu.',
+                'group-label': 'Multzoa',
+                'frequency-title': '🎚️ Silaben maiztasuna',
+                'frequency-help': 'Aukeratu multzo bakoitzeko silabak zenbat aldiz agertuko diren.',
+                'freq-0': 'Inoiz ez',
+                'freq-1': 'Gutxi',
+                'freq-2': 'Normala',
+                'freq-3': 'Asko',
+                'freq-4': 'Oso maiz',
                 'single-box-on': 'Silaba guztiak kaxa bakarrean',
                 'single-box-off': 'Silaba bakoitza bere kaxan'
             },
@@ -549,103 +623,144 @@
                 'dictionary-title': '🎯 Diccionario de Sílabas',
                 'default-dict': 'Usar diccionario por defecto',
                 'custom-dict': 'Usar diccionario personalizado',
-                'custom-placeholder': 'Introduce las sílabas separadas por comas. Por ejemplo:\nma, me, mi, mo, mu, pa, pe, pi, po, pu, la, le, li, lo, lu, sa, se, si, so, su, ta, te, ti, to, tu, ca, que, qui, co, cu, ga, gue, gui, go, gu, ra, re, ri, ro, ru, na, ne, ni, no, nu, da, de, di, do, du, ba, be, bi, bo, bu, va, ve, vi, vo, vu',
-                'custom-help': '💡 Separa cada sílaba con una coma. Puedes usar tantas sílabas como quieras.',
+                'custom-placeholder': 'Introduce las sílabas separadas por comas. Por ejemplo: ma, me, mi, mo, mu',
+                'custom-help': '💡 Separa cada sílaba con una coma y repártelas en los cuatro grupos. La frecuencia de cada grupo se elige más abajo.',
                 'save-syllables': 'Guardar Sílabas',
                 'save-success': '¡Perfecto! Se guardaron {{count}} sílabas.',
                 'save-error-empty': 'Por favor, introduce algunas sílabas.',
                 'save-error-invalid': 'No se encontraron sílabas válidas.',
+                'group-label': 'Grupo',
+                'frequency-title': '🎚️ Frecuencia de las sílabas',
+                'frequency-help': 'Elige con qué frecuencia aparecen las sílabas de cada grupo.',
+                'freq-0': 'Nunca',
+                'freq-1': 'Poco',
+                'freq-2': 'Normal',
+                'freq-3': 'Mucho',
+                'freq-4': 'Muchísimo',
                 'single-box-on': 'Todas las sílabas en una sola caja',
                 'single-box-off': 'Cada sílaba en su caja'
             }
         };
 
-        // Diccionarios por defecto
+        // Diccionarios por defecto: cada idioma tiene 4 grupos de sílabas
+        const categoryNames = {
+            'eu': ['Bokalak', 'Kontsonante + bokala', 'Bokala + kontsonantea', 'Silaba trabatuak eta konplexuak'],
+            'es': ['Directas (consonante + vocal)', 'Sonidos especiales (ch, ll, ñ, rr)', 'Trabadas con L', 'Trabadas con R']
+        };
+
         const defaultSyllables = {
             'eu': [
-                // Vocales simples
-                'a', 'e', 'i', 'o', 'u',
-                // Vocal + vocal
-                'ia', 'ie', 'io', 'iu',
-                'ai', 'ei', 'oi', 'ui',
-                'au', 'eu', 'ou',
-                // Consonante + vocal
-                'ba', 'be', 'bi', 'bo', 'bu',
-                'da', 'de', 'di', 'do', 'du',
-                'fa', 'fe', 'fi', 'fo', 'fu',
-                'ga', 'ge', 'gi', 'go', 'gu',
-                'ha', 'he', 'hi', 'ho', 'hu',
-                'ja', 'je', 'ji', 'jo', 'ju',
-                'ka', 'ke', 'ki', 'ko', 'ku',
-                'la', 'le', 'li', 'lo', 'lu',
-                'ma', 'me', 'mi', 'mo', 'mu',
-                'na', 'ne', 'ni', 'no', 'nu',
-                'pa', 'pe', 'pi', 'po', 'pu',
-                'ra', 're', 'ri', 'ro', 'ru',
-                'sa', 'se', 'si', 'so', 'su',
-                'ta', 'te', 'ti', 'to', 'tu',
-                'xa', 'xe', 'xi', 'xo', 'xu',
-                'za', 'ze', 'zi', 'zo', 'zu',
-                // Vocal + consonante
-                'al', 'el', 'il', 'ol', 'ul',
-                'an', 'en', 'in', 'on', 'un',
-                'ar', 'er', 'ir', 'or', 'ur',
-                'as', 'es', 'is', 'os', 'us',
-                // Sílabas trabadas
-                'bla', 'ble', 'bli', 'blo', 'blu',
-                'bra', 'bre', 'bri', 'bro', 'bru',
-                'dra', 'dre', 'dri', 'dro', 'dru',
-                'fra', 'fre', 'fri', 'fro', 'fru',
-                'gra', 'gre', 'gri', 'gro', 'gru',
-                'pla', 'ple', 'pli', 'plo', 'plu',
-                'tra', 'tre', 'tri', 'tro', 'tru',
-                // Sílabas complejas euskera
-                'tsa', 'tse', 'tsi', 'tso', 'tsu',
-                'txa', 'txe', 'txi', 'txo', 'txu',
-                'tza', 'tze', 'tzi', 'tzo', 'tzu',
-                'ats', 'ets', 'its', 'ots', 'uts',
-                'atx', 'etx', 'itx', 'otx', 'utx',
-                'atz', 'etz', 'itz', 'otz', 'utz'
+                // 1. Bokalak: vocales simples y vocal + vocal
+                [
+                    'a', 'e', 'i', 'o', 'u',
+                    'ia', 'ie', 'io', 'iu',
+                    'ai', 'ei', 'oi', 'ui',
+                    'au', 'eu', 'ou'
+                ],
+                // 2. Consonante + vocal
+                [
+                    'ba', 'be', 'bi', 'bo', 'bu',
+                    'da', 'de', 'di', 'do', 'du',
+                    'fa', 'fe', 'fi', 'fo', 'fu',
+                    'ga', 'ge', 'gi', 'go', 'gu',
+                    'ha', 'he', 'hi', 'ho', 'hu',
+                    'ja', 'je', 'ji', 'jo', 'ju',
+                    'ka', 'ke', 'ki', 'ko', 'ku',
+                    'la', 'le', 'li', 'lo', 'lu',
+                    'ma', 'me', 'mi', 'mo', 'mu',
+                    'na', 'ne', 'ni', 'no', 'nu',
+                    'pa', 'pe', 'pi', 'po', 'pu',
+                    'ra', 're', 'ri', 'ro', 'ru',
+                    'sa', 'se', 'si', 'so', 'su',
+                    'ta', 'te', 'ti', 'to', 'tu',
+                    'xa', 'xe', 'xi', 'xo', 'xu',
+                    'za', 'ze', 'zi', 'zo', 'zu'
+                ],
+                // 3. Vocal + consonante
+                [
+                    'al', 'el', 'il', 'ol', 'ul',
+                    'an', 'en', 'in', 'on', 'un',
+                    'ar', 'er', 'ir', 'or', 'ur',
+                    'as', 'es', 'is', 'os', 'us'
+                ],
+                // 4. Sílabas trabadas y complejas del euskera
+                [
+                    'bla', 'ble', 'bli', 'blo', 'blu',
+                    'bra', 'bre', 'bri', 'bro', 'bru',
+                    'dra', 'dre', 'dri', 'dro', 'dru',
+                    'fra', 'fre', 'fri', 'fro', 'fru',
+                    'gra', 'gre', 'gri', 'gro', 'gru',
+                    'pla', 'ple', 'pli', 'plo', 'plu',
+                    'tra', 'tre', 'tri', 'tro', 'tru',
+                    'tsa', 'tse', 'tsi', 'tso', 'tsu',
+                    'txa', 'txe', 'txi', 'txo', 'txu',
+                    'tza', 'tze', 'tzi', 'tzo', 'tzu',
+                    'ats', 'ets', 'its', 'ots', 'uts',
+                    'atx', 'etx', 'itx', 'otx', 'utx',
+                    'atz', 'etz', 'itz', 'otz', 'utz'
+                ]
             ],
             'es': [
-                'ba', 'be', 'bi', 'bo', 'bu',
-                'ca', 'que', 'qui', 'co', 'cu',
-                'cha', 'che', 'chi', 'cho', 'chu',
-                'da', 'de', 'di', 'do', 'du',
-                'fa', 'fe', 'fi', 'fo', 'fu',
-                'ga', 'gue', 'gui', 'go', 'gu',
-                'ja', 'je', 'ji', 'jo', 'ju',
-                'la', 'le', 'li', 'lo', 'lu',
-                'lla', 'lle', 'lli', 'llo', 'llu',
-                'ma', 'me', 'mi', 'mo', 'mu',
-                'na', 'ne', 'ni', 'no', 'nu',
-                'ña', 'ñe', 'ñi', 'ño', 'ñu',
-                'pa', 'pe', 'pi', 'po', 'pu',
-                'ra', 're', 'ri', 'ro', 'ru',
-                'sa', 'se', 'si', 'so', 'su',
-                'ta', 'te', 'ti', 'to', 'tu',
-                'va', 've', 'vi', 'vo', 'vu',
-                'ya', 'ye', 'yo', 'yu',
-                'za', 'ce', 'ci', 'zo', 'zu',
-                // Sílabas trabadas
-                'rra', 'rre', 'rri', 'rro', 'rru',
-                'bla', 'ble', 'bli', 'blo', 'blu',
-                'cla', 'cle', 'cli', 'clo', 'clu',
-                'fla', 'fle', 'fli', 'flo', 'flu',
-                'gla', 'gle', 'gli', 'glo', 'glu',
-                'pla', 'ple', 'pli', 'plo', 'plu',
-                'tra', 'tre', 'tri', 'tro', 'tru',
-                'dra', 'dre', 'dri', 'dro', 'dru',
-                'bra', 'bre', 'bri', 'bro', 'bru',
-                'cra', 'cre', 'cri', 'cro', 'cru',
-                'fra', 'fre', 'fri', 'fro', 'fru',
-                'gra', 'gre', 'gri', 'gro', 'gru',
-                'pra', 'pre', 'pri', 'pro', 'pru'
+                // 1. Directas (consonante + vocal)
+                [
+                    'ba', 'be', 'bi', 'bo', 'bu',
+                    'ca', 'que', 'qui', 'co', 'cu',
+                    'da', 'de', 'di', 'do', 'du',
+                    'fa', 'fe', 'fi', 'fo', 'fu',
+                    'ga', 'gue', 'gui', 'go', 'gu',
+                    'ja', 'je', 'ji', 'jo', 'ju',
+                    'la', 'le', 'li', 'lo', 'lu',
+                    'ma', 'me', 'mi', 'mo', 'mu',
+                    'na', 'ne', 'ni', 'no', 'nu',
+                    'pa', 'pe', 'pi', 'po', 'pu',
+                    'ra', 're', 'ri', 'ro', 'ru',
+                    'sa', 'se', 'si', 'so', 'su',
+                    'ta', 'te', 'ti', 'to', 'tu',
+                    'va', 've', 'vi', 'vo', 'vu',
+                    'ya', 'ye', 'yo', 'yu',
+                    'za', 'ce', 'ci', 'zo', 'zu'
+                ],
+                // 2. Sonidos especiales
+                [
+                    'cha', 'che', 'chi', 'cho', 'chu',
+                    'lla', 'lle', 'lli', 'llo', 'llu',
+                    'ña', 'ñe', 'ñi', 'ño', 'ñu',
+                    'rra', 'rre', 'rri', 'rro', 'rru'
+                ],
+                // 3. Trabadas con L
+                [
+                    'bla', 'ble', 'bli', 'blo', 'blu',
+                    'cla', 'cle', 'cli', 'clo', 'clu',
+                    'fla', 'fle', 'fli', 'flo', 'flu',
+                    'gla', 'gle', 'gli', 'glo', 'glu',
+                    'pla', 'ple', 'pli', 'plo', 'plu'
+                ],
+                // 4. Trabadas con R
+                [
+                    'bra', 'bre', 'bri', 'bro', 'bru',
+                    'cra', 'cre', 'cri', 'cro', 'cru',
+                    'dra', 'dre', 'dri', 'dro', 'dru',
+                    'fra', 'fre', 'fri', 'fro', 'fru',
+                    'gra', 'gre', 'gri', 'gro', 'gru',
+                    'pra', 'pre', 'pri', 'pro', 'pru',
+                    'tra', 'tre', 'tri', 'tro', 'tru'
+                ]
             ]
         };
 
+        // Copia de los 4 grupos de un idioma
+        function cloneDefaultCategories(lang) {
+            return defaultSyllables[lang].map(group => [...group]);
+        }
+
+        // Peso de cada posición del slider (0 = nunca ... 4 = muy a menudo)
+        const frequencyWeights = [0, 1, 2, 3, 4];
+        const DEFAULT_FREQUENCY = 2;
+
         let currentLanguage = 'eu';
-        let currentSyllables = [...defaultSyllables['eu']];
+        let currentSyllables = cloneDefaultCategories('eu'); // 4 grupos de sílabas
+        let currentIsCustom = false; // true si se usa el diccionario personalizado
+        let categoryFrequencies = [DEFAULT_FREQUENCY, DEFAULT_FREQUENCY, DEFAULT_FREQUENCY, DEFAULT_FREQUENCY];
         let isUpperCase = false; // ADD THIS LINE
         let isSingleBox = false; // Todas las sílabas dentro de una única caja
         let lastSyllables = []; // Últimas sílabas generadas
@@ -654,6 +769,7 @@
         window.addEventListener('load', function() {
             loadSettings();
             updatePrintGrid();
+            renderCategorySliders();
             generateWord();
             toggleCase();
             updateCaseToggleButton();
@@ -675,14 +791,15 @@
             updateTexts();
             
             // Si está usando diccionario por defecto, cambiar a las sílabas del nuevo idioma
-            if (document.querySelector('input[name="dictionary"]:checked').value === 'default') {
-                currentSyllables = [...defaultSyllables[lang]];
-                updatePrintGrid();
+            if (!currentIsCustom) {
+                currentSyllables = cloneDefaultCategories(lang);
             }
             
             // Actualizar opciones del select
             updateSelectOptions();
             updateSingleBoxButton();
+            updatePrintGrid();
+            renderCategorySliders();
             
             saveSettings();
         }
@@ -704,9 +821,11 @@
             });
             
             // Actualizar placeholder del textarea
-            const textarea = document.getElementById('customSyllableText');
-            if (textarea && texts['custom-placeholder']) {
-                textarea.placeholder = texts['custom-placeholder'];
+            for (let i = 0; i < 4; i++) {
+                const textarea = document.getElementById('customSyllableText' + i);
+                if (textarea && texts['custom-placeholder']) {
+                    textarea.placeholder = texts['custom-placeholder'];
+                }
             }
         }
 
@@ -747,11 +866,97 @@
             // Generar sílabas aleatorias
             lastSyllables = [];
             for (let i = 0; i < syllableCount; i++) {
-                const randomIndex = Math.floor(Math.random() * currentSyllables.length);
-                lastSyllables.push(currentSyllables[randomIndex]);
+                const syllable = pickRandomSyllable();
+                if (syllable) {
+                    lastSyllables.push(syllable);
+                }
             }
             
             renderWord();
+        }
+
+        // Elige una sílaba al azar: primero el grupo (según su frecuencia) y luego una sílaba del grupo
+        function pickRandomSyllable() {
+            let weights = currentSyllables.map((group, i) =>
+                group.length > 0 ? frequencyWeights[categoryFrequencies[i]] : 0
+            );
+            let total = weights.reduce((a, b) => a + b, 0);
+
+            // Si todos los grupos están en "nunca", se reparten por igual
+            if (total === 0) {
+                weights = currentSyllables.map(group => group.length > 0 ? 1 : 0);
+                total = weights.reduce((a, b) => a + b, 0);
+            }
+            if (total === 0) {
+                return '';
+            }
+
+            let r = Math.random() * total;
+            for (let i = 0; i < weights.length; i++) {
+                if (r < weights[i]) {
+                    const group = currentSyllables[i];
+                    return group[Math.floor(Math.random() * group.length)];
+                }
+                r -= weights[i];
+            }
+            return '';
+        }
+
+        // Nombres de los 4 grupos según el diccionario activo
+        function getCategoryLabels() {
+            if (currentIsCustom) {
+                const groupText = translations[currentLanguage]['group-label'];
+                return [1, 2, 3, 4].map(n => `${groupText} ${n}`);
+            }
+            return categoryNames[currentLanguage];
+        }
+
+        // Dibuja los sliders de frecuencia en Ajustes
+        function renderCategorySliders() {
+            const container = document.getElementById('categorySliders');
+            const texts = translations[currentLanguage];
+            const labels = getCategoryLabels();
+            container.innerHTML = '';
+
+            labels.forEach((label, i) => {
+                const row = document.createElement('div');
+                row.className = 'freq-row';
+
+                const name = document.createElement('label');
+                name.className = 'freq-name';
+                name.htmlFor = 'freqSlider' + i;
+                name.textContent = label;
+
+                const slider = document.createElement('input');
+                slider.type = 'range';
+                slider.id = 'freqSlider' + i;
+                slider.min = '0';
+                slider.max = '4';
+                slider.step = '1';
+                slider.value = categoryFrequencies[i];
+                slider.setAttribute('list', 'freqTicks');
+
+                const value = document.createElement('span');
+                value.className = 'freq-value';
+                value.textContent = texts['freq-' + categoryFrequencies[i]];
+
+                slider.addEventListener('input', () => {
+                    categoryFrequencies[i] = parseInt(slider.value);
+                    value.textContent = translations[currentLanguage]['freq-' + slider.value];
+                    saveSettings();
+                });
+
+                row.appendChild(name);
+                row.appendChild(slider);
+                row.appendChild(value);
+                container.appendChild(row);
+            });
+
+            // Marcas de las 5 posiciones
+            const ticks = document.createElement('datalist');
+            ticks.id = 'freqTicks';
+            ticks.innerHTML = '<option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option>';
+            container.appendChild(ticks);
         }
 
         // Función para dibujar las sílabas actuales (una caja por sílaba o una sola caja)
@@ -841,16 +1046,36 @@
                 button.title = texts['case-toggle-lowercase'] || 'Minúsculas';
             }
         }
-        // Función para actualizar la grilla de impresión
+        // Función para actualizar la grilla de impresión (una sección por grupo)
         function updatePrintGrid() {
             const printGrid = document.getElementById('printGrid');
+            const labels = getCategoryLabels();
             printGrid.innerHTML = '';
             
-            currentSyllables.forEach(syllable => {
-                const card = document.createElement('div');
-                card.className = 'syllable-print-card';
-                card.textContent = syllable;
-                printGrid.appendChild(card);
+            currentSyllables.forEach((group, i) => {
+                if (group.length === 0) {
+                    return;
+                }
+                
+                const section = document.createElement('div');
+                section.className = 'print-category';
+                
+                const title = document.createElement('h3');
+                title.textContent = labels[i];
+                section.appendChild(title);
+                
+                const grid = document.createElement('div');
+                grid.className = 'syllables-grid';
+                
+                group.forEach(syllable => {
+                    const card = document.createElement('div');
+                    card.className = 'syllable-print-card';
+                    card.textContent = syllable;
+                    grid.appendChild(card);
+                });
+                
+                section.appendChild(grid);
+                printGrid.appendChild(section);
             });
         }
 
@@ -862,40 +1087,50 @@
                     customDiv.style.display = 'block';
                 } else {
                     customDiv.style.display = 'none';
-                    currentSyllables = [...defaultSyllables[currentLanguage]];
+                    currentIsCustom = false;
+                    currentSyllables = cloneDefaultCategories(currentLanguage);
                     updatePrintGrid();
+                    renderCategorySliders();
                     saveSettings();
                 }
             });
         });
 
-        // Función para guardar sílabas personalizadas
+        // Función para guardar sílabas personalizadas (4 grupos)
         function saveCustomSyllables() {
-            const customText = document.getElementById('customSyllableText').value.trim();
             const messageDiv = document.getElementById('saveMessage');
+            const texts = translations[currentLanguage];
             
-            if (!customText) {
-                showMessage(messageDiv, 'Por favor, introduce algunas sílabas.', 'error');
+            const groups = [0, 1, 2, 3].map(i =>
+                document.getElementById('customSyllableText' + i).value
+                    .split(',')
+                    .map(s => s.trim())
+                    .filter(s => s.length > 0)
+            );
+            
+            const rawText = [0, 1, 2, 3]
+                .map(i => document.getElementById('customSyllableText' + i).value.trim())
+                .join('');
+            
+            if (!rawText) {
+                showMessage(messageDiv, texts['save-error-empty'], 'error');
                 return;
             }
             
-            // Procesar sílabas personalizadas
-            const customSyllables = customText
-                .split(',')
-                .map(s => s.trim())
-                .filter(s => s.length > 0);
-            
-            if (customSyllables.length === 0) {
-                showMessage(messageDiv, 'No se encontraron sílabas válidas.', 'error');
+            const total = groups.reduce((sum, g) => sum + g.length, 0);
+            if (total === 0) {
+                showMessage(messageDiv, texts['save-error-invalid'], 'error');
                 return;
             }
             
             // Actualizar diccionario actual
-            currentSyllables = customSyllables;
+            currentIsCustom = true;
+            currentSyllables = groups;
             updatePrintGrid();
+            renderCategorySliders();
             saveSettings();
             
-            showMessage(messageDiv, `¡Perfecto! Se guardaron ${customSyllables.length} sílabas.`, 'success');
+            showMessage(messageDiv, texts['save-success'].replace('{{count}}', total), 'success');
         }
 
         // Función para mostrar mensajes
@@ -910,7 +1145,9 @@
         function saveSettings() {
             const settings = {
                 dictionary: document.querySelector('input[name="dictionary"]:checked').value,
-                customSyllables: currentSyllables
+                customSyllables: currentSyllables,
+                isCustom: currentIsCustom,
+                frequencies: [...categoryFrequencies]
             };
             
             // En lugar de localStorage, mantener en memoria durante la sesión
@@ -922,17 +1159,24 @@
             // Como no podemos usar localStorage, usar configuración por defecto
             const settings = window.appSettings || {
                 dictionary: 'default',
-                customSyllables: [...defaultSyllables[currentLanguage]]
+                customSyllables: cloneDefaultCategories(currentLanguage),
+                isCustom: false,
+                frequencies: [...categoryFrequencies]
             };
 
             document.querySelector(`input[value="${settings.dictionary}"]`).checked = true;
+            categoryFrequencies = [...settings.frequencies];
 
-            if (settings.dictionary === 'custom') {
+            if (settings.dictionary === 'custom' && settings.isCustom) {
                 document.getElementById('customSyllables').style.display = 'block';
+                currentIsCustom = true;
                 currentSyllables = settings.customSyllables;
-                document.getElementById('customSyllableText').value = currentSyllables.join(', ');
+                currentSyllables.forEach((group, i) => {
+                    document.getElementById('customSyllableText' + i).value = group.join(', ');
+                });
             } else {
-                currentSyllables = [...defaultSyllables[currentLanguage]];
+                currentIsCustom = false;
+                currentSyllables = cloneDefaultCategories(currentLanguage);
             }
         }
 
