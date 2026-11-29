@@ -187,6 +187,18 @@
             box-shadow: 0 8px 25px rgba(0,0,0,0.25);
         }
 
+        /* Todas las sílabas dentro de una única caja */
+        .syllable-card.single-box {
+            width: auto;
+            min-width: 100px;
+            max-width: 100%;
+            padding: 0 40px;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            overflow-wrap: anywhere;
+            text-align: center;
+        }
+
         /* Pestaña de Impresión */
         .print-section {
             text-align: center;
@@ -441,6 +453,7 @@
                 </div>
                 <button class="generate-btn" onclick="generateWord()" id="generate-btn">✨ <span data-text="generate-word">Hitza Sortu</span></button>
                 <button class="case-toggle-btn" onclick="toggleCase()" id="case-toggle-btn" title="">Aa</button>
+                <button class="case-toggle-btn" onclick="toggleSingleBox()" id="single-box-btn" title="">▢▢</button>
             </div>
             
             <div class="syllable-word" id="syllableWord">
@@ -516,7 +529,9 @@
                 'save-syllables': 'Silabak Gorde',
                 'save-success': 'Bikain! {{count}} silaba gorde dira.',
                 'save-error-empty': 'Mesedez, sartu silaba batzuk.',
-                'save-error-invalid': 'Ez da baliozko silabarik aurkitu.'
+                'save-error-invalid': 'Ez da baliozko silabarik aurkitu.',
+                'single-box-on': 'Silaba guztiak kaxa bakarrean',
+                'single-box-off': 'Silaba bakoitza bere kaxan'
             },
             'es': {
                 'app-title': '🎯 Generador de Sílabas',
@@ -539,7 +554,9 @@
                 'save-syllables': 'Guardar Sílabas',
                 'save-success': '¡Perfecto! Se guardaron {{count}} sílabas.',
                 'save-error-empty': 'Por favor, introduce algunas sílabas.',
-                'save-error-invalid': 'No se encontraron sílabas válidas.'
+                'save-error-invalid': 'No se encontraron sílabas válidas.',
+                'single-box-on': 'Todas las sílabas en una sola caja',
+                'single-box-off': 'Cada sílaba en su caja'
             }
         };
 
@@ -630,6 +647,8 @@
         let currentLanguage = 'eu';
         let currentSyllables = [...defaultSyllables['eu']];
         let isUpperCase = false; // ADD THIS LINE
+        let isSingleBox = false; // Todas las sílabas dentro de una única caja
+        let lastSyllables = []; // Últimas sílabas generadas
 
         // Cargar configuración al inicio
         window.addEventListener('load', function() {
@@ -638,6 +657,7 @@
             generateWord();
             toggleCase();
             updateCaseToggleButton();
+            updateSingleBoxButton();
         });
 
         // Función para cambiar idioma
@@ -662,6 +682,7 @@
             
             // Actualizar opciones del select
             updateSelectOptions();
+            updateSingleBoxButton();
             
             saveSettings();
         }
@@ -722,24 +743,33 @@
         // Función para generar palabra aleatoria
         function generateWord() {
             const syllableCount = parseInt(document.getElementById('syllableCount').value);
+            
+            // Generar sílabas aleatorias
+            lastSyllables = [];
+            for (let i = 0; i < syllableCount; i++) {
+                const randomIndex = Math.floor(Math.random() * currentSyllables.length);
+                lastSyllables.push(currentSyllables[randomIndex]);
+            }
+            
+            renderWord();
+        }
+
+        // Función para dibujar las sílabas actuales (una caja por sílaba o una sola caja)
+        function renderWord() {
             const wordContainer = document.getElementById('syllableWord');
             
             // Limpiar contenedor
             wordContainer.innerHTML = '';
             
-            // Generar sílabas aleatorias
-            const selectedSyllables = [];
-            for (let i = 0; i < syllableCount; i++) {
-                const randomIndex = Math.floor(Math.random() * currentSyllables.length);
-                selectedSyllables.push(currentSyllables[randomIndex]);
-            }
+            const applyCase = text => isUpperCase ? text.toUpperCase() : text.toLowerCase();
             
-            // Crear tarjetas de sílabas
-            selectedSyllables.forEach((syllable, index) => {
+            // Cada elemento es el texto de una caja
+            const boxes = isSingleBox ? [lastSyllables.join('')] : lastSyllables;
+            
+            boxes.forEach((text, index) => {
                 const card = document.createElement('div');
-                card.className = 'syllable-card';
-                //card.textContent = syllable;
-                card.textContent = isUpperCase ? syllable.toUpperCase() : syllable.toLowerCase();
+                card.className = 'syllable-card' + (isSingleBox ? ' single-box' : '');
+                card.textContent = applyCase(text);
                 
                 // Añadir animación de entrada con retraso
                 card.style.opacity = '0';
@@ -754,6 +784,31 @@
                     card.style.transform = 'translateY(0)';
                 }, index * 100);
             });
+        }
+
+        // Función para alternar entre una caja por sílaba y una única caja
+        function toggleSingleBox() {
+            isSingleBox = !isSingleBox;
+            updateSingleBoxButton();
+            
+            // Mantener las mismas sílabas, solo cambia cómo se muestran
+            if (lastSyllables.length > 0) {
+                renderWord();
+            }
+        }
+
+        // Función para actualizar el botón de caja única
+        function updateSingleBoxButton() {
+            const button = document.getElementById('single-box-btn');
+            const texts = translations[currentLanguage];
+            
+            if (isSingleBox) {
+                button.textContent = '▢';
+                button.title = texts['single-box-on'];
+            } else {
+                button.textContent = '▢▢';
+                button.title = texts['single-box-off'];
+            }
         }
 
         // Función para alternar entre mayúsculas y minúsculas
